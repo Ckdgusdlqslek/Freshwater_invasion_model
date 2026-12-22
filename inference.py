@@ -1,4 +1,4 @@
-"""Run the fixed Freshwater_06 final checkpoint on aligned, standardized inputs."""
+"""Predict community composition from ordered counts and standardized environmental inputs."""
 from pathlib import Path
 from operator import index
 import torch
@@ -9,13 +9,14 @@ def load_model(weights_path=None):
     data=torch.load(path,map_location="cpu",weights_only=True)
     expected=dict(N=N,K=K,rank=16,gamma=GAMMA,alpha=ALPHA,beta=BETA,euler_steps=15,mutref=MUTREF,seed=20261223,best_epoch=22)
     if data["config"] != expected:
-        raise ValueError("Checkpoint configuration does not match the reference final model.")
+        raise ValueError("Checkpoint configuration does not match the model architecture and settings.")
     model=FishModel()
     model.load_state_dict(data["state_dict"],strict=True)
     return model.eval()
 
 @torch.inference_mode()
 def predict(counts,standardized_environment,candidate_indices=(),*,weights_path=None):
+    """Predict the resident community and optionally simulate rare candidate introductions."""
     counts=torch.as_tensor(counts,dtype=torch.float32,device="cpu")
     env=torch.as_tensor(standardized_environment,dtype=torch.float32,device="cpu")
     if counts.shape!=(N,) or env.shape!=(K,):

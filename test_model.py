@@ -1,7 +1,7 @@
 import unittest
 import torch
 from inference import predict
-class TestFinalModel(unittest.TestCase):
+class TestReplicatorModel(unittest.TestCase):
     def test_simplex_and_support(self):
         out=predict([3,2]+[0]*169,[0]*15,[2,3])
         p=out["composition"]

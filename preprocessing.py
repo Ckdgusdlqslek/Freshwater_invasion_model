@@ -1,5 +1,6 @@
-"""Prepare named raw inputs using privately supplied final-model preprocessing metadata."""
+"""Prepare named observations using the model's training-time preprocessing metadata."""
 import json
+import hashlib
 from pathlib import Path
 import numpy as np
 
@@ -9,8 +10,13 @@ def prepare_counts_input(env_by_name,counts_by_species,*,metadata,delta_t=1):
     """
     if not isinstance(metadata,dict):
         metadata=json.loads(Path(metadata).read_text(encoding="utf-8"))
-    if metadata.get("model_id")!="Freshwater_06_gamma3_alpha0.25_beta0.001":
-        raise ValueError("Incorrect preprocessing metadata version.")
+    # Match the ordered species, variables, and scaling values without publishing them.
+    keys=("environment_order","species_order","mean","scale")
+    payload={k:metadata[k] for k in keys}
+    fingerprint=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False,
+        separators=(",",":"),allow_nan=False).encode()).hexdigest()
+    if fingerprint!="c82affa32523b4b0657bf7fd526f6251a1edfbc8afe774ca2b7515e5dc369877":
+        raise ValueError("Preprocessing metadata does not match the model training schema.")
     eo=metadata["environment_order"];so=metadata["species_order"]
     mean=np.asarray(metadata["mean"],dtype=np.float64)
     scale=np.asarray(metadata["scale"],dtype=np.float64)

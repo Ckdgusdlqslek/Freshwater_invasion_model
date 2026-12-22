@@ -1,4 +1,4 @@
-"""Final resident-conditional replicator model (Freshwater_06)."""
+"""Environment-dependent replicator dynamics on the species simplex."""
 import torch
 from torch import nn
 
@@ -25,7 +25,7 @@ class FishModel(nn.Module):
 
     @staticmethod
     def integrate(zt,lam,mut):
-        """Same dense Euler calculation as the selected reference checkpoint.
+        """Integrate the relative-abundance dynamics for one annual interval.
         15 substeps, each of size clip(log1p(N)/MUTREF, .25, 2)/5.
         """
         def fitness(a):
@@ -43,5 +43,5 @@ class FishModel(nn.Module):
 
     def forward(self,e,zt,mut):
         lam=self.payoff(e)
-        xyz,q=self.integrate(zt,lam,mut)
-        return xyz,q,lam
+        composition,q=self.integrate(zt,lam,mut)
+        return composition,q,lam
