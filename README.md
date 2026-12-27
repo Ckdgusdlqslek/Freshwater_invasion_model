@@ -14,7 +14,7 @@ $$
 H_{ij}=\frac{D_{ij}-\bar D_i}{\max_{k\ne l}|D_{kl}-\bar D_k|}\ (i\ne j),\qquad H_{ii}=0.
 $$
 
-신경망이 생성하는 저랭크 보수행렬 $A(e)=\operatorname{clip}_{[-2,2]}(UV^\top)$의 대각은 0으로 설정한다. Frobenius 직교화와 환경 의존적 계수를 적용한다.
+신경망이 생성하는 저랭크 보수행렬 $A(e)=\mathrm{clip}_{[-2,2]}(UV^\top)$의 대각은 0으로 설정한다. Frobenius 직교화와 환경 의존적 계수를 적용한다.
 
 $$
 A^\perp=A-\frac{\langle A,H\rangle_F}{\langle H,H\rangle_F}H,\qquad
@@ -29,7 +29,7 @@ $$
 $$
 f_i=(\Lambda z)_i,\quad Q=z^\top\Lambda z,\quad
 \frac{dz_i}{dt}=3\mu_t z_i[f_i-Q],\quad
-\mu_t=\operatorname{clip}(\log(1+N_t)/\mu_{ref},0.25,2).
+\mu_t=\mathrm{clip}(\log(1+N_t)/\mu_{ref},0.25,2).
 $$
 
 1년을 15 Euler substep으로 적분하며 상대풍부도는 음수 제한 및 합 1 정규화를 적용한다. 초기 관측되지 않은 종은 별도 도입이 없으면 0을 유지한다. 조건부 후속 조성 $y^R$는 기준 시점 관측종에 대해 재정규화한다.
@@ -39,7 +39,7 @@ d_{obs}=\tfrac12\|y^R-z\|_1,\qquad d_{pred}=\tfrac12\|\hat z-z\|_1,
 $$
 
 $$
-\mathcal L=D_{KL}(y^R\|\hat z)+0.25(d_{obs}-d_{pred})^2+0.001\operatorname{mean}_{ij}(\Lambda_{ij}^2).
+\mathcal L=D_{KL}(y^R\|\hat z)+0.25(d_{obs}-d_{pred})^2+0.001\mathrm{mean}_{ij}(\Lambda_{ij}^2).
 $$
 
 ## 설치
